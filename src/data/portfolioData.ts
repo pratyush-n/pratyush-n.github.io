@@ -81,9 +81,9 @@ export const PROFILE = {
   resume1pUrl: './resume/Pratyush_Nandan_AI_Engineer_Resume.pdf',
   resume2pUrl: './resume/Pratyush_Nandan_AI_Engineer_2Page.pdf',
   summary1p:
-    'AI Engineer and IISc Research Intern delivering evaluated LLM, retrieval-augmented generation (RAG), MLOps, and computer vision systems end to end. Proven results include multi-agent RAG (78.7% Recall@1, 0.0% hallucinated citations on CUAD), sub-millisecond ONNX serving (0.043 ms p99, $2.18M replay savings on 1M applications), and 600-class satellite vision (98.89% accuracy).',
+    'AI Engineer and IISc Research Intern delivering evaluated LLM, retrieval-augmented generation (RAG), MLOps, and computer vision systems end to end. Proven results include multi-agent RAG (78.7% Recall@1, 0.0% hallucinated citations on CUAD), sub-millisecond ONNX serving (0.083 ms p99, $2.34M replay savings on 1M applications), and 600-class satellite vision (98.89% accuracy).',
   summary2p:
-    'AI Engineer and Research Intern at the Indian Institute of Science (IISc) delivering evaluated LLM, agentic RAG, MLOps, and computer vision systems end to end. Delivered a multi-agent contract-audit RAG platform (+31.5 percentage points Recall@1 on CUAD, 0.0% hallucinated citations), a zero-leakage fraud MLOps engine (0.043 ms p99 ONNX serving, $2.18M replay savings on 1M applications), a 42-test local GraphRAG framework, and 600-class temporal vision pipelines (98.89% accuracy).',
+    'AI Engineer and Research Intern at the Indian Institute of Science (IISc) delivering evaluated LLM, agentic RAG, MLOps, and computer vision systems end to end. Delivered a multi-agent contract-audit RAG platform (+31.5 percentage points Recall@1 on CUAD, 0.0% hallucinated citations), a zero-leakage fraud MLOps platform (0.083 ms p99 ONNX serving, $2.34M replay savings on 1M applications), a 42-test local GraphRAG framework, and 600-class temporal vision pipelines (98.89% accuracy).',
 }
 
 export const ASTROLABE_MODES: {
@@ -117,7 +117,7 @@ export const ASTROLABE_MODES: {
   {
     id: 'lattice',
     label: 'Conformal Lattice',
-    tag: 'DRIFTSHIELD · 0.043 MS',
+    tag: 'DRIFTSHIELD · 0.083 MS',
     description: 'High-frequency ONNX inference manifold & deterministic citation verification.',
     accent: '#34f5a8',
   },
@@ -131,9 +131,9 @@ export const HEADLINE_METRICS: TelemetryMetric[] = [
     accent: 'mint',
   },
   {
-    value: '0.043 ms',
+    value: '0.083 ms',
     label: 'ONNX CPU p99 Latency',
-    detail: '27,700 RPS · 11.7× faster',
+    detail: '22,300 RPS · 8.6× faster',
     accent: 'cyan',
   },
   {
@@ -143,7 +143,7 @@ export const HEADLINE_METRICS: TelemetryMetric[] = [
     accent: 'gold',
   },
   {
-    value: '$2.18M',
+    value: '$2.34M',
     label: 'Fraud Replay Savings',
     detail: '1M NeurIPS BAF applications',
     accent: 'mint',
@@ -229,9 +229,9 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     artifactNode: 'Artifact_DriftManifold',
     accentHex: '#38e8ff',
     accentName: 'cyan',
-    headlineMetric: { value: '0.043 ms', label: 'p99 ONNX CPU Serving (27.7K RPS)' },
+    headlineMetric: { value: '0.083 ms', label: 'p99 ONNX CPU Serving (22.3K RPS)' },
     metrics: [
-      { value: '$2.18M', label: 'Net Replay Savings' },
+      { value: '$2.34M', label: 'Net Replay Savings' },
       { value: '0.001', label: 'ECE (from 0.533)' },
       { value: '0.18%', label: 'False Block Rate' },
       { value: '+$95K', label: 'Auto-Retrain ROI' },
@@ -243,12 +243,12 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       '135-Trial Walk-Forward Optuna + MLflow',
       'Isotonic + MAPIE Conformal 3-Way Routing',
       '12-Week PSI / TreeSHAP Drift Replay',
-      '204 KB ONNX + FastAPI + Redis + Prometheus',
+      '175 KB ONNX + FastAPI + Redis + Prometheus',
     ],
     highlights: [
       'Automated future-mutation tests guarantee 0.000000 point-in-time leakage across strict chronological train → calibration → replay splits.',
-      'MAPIE conformal 3-way routing (AUTO_APPROVE / STEP_UP_2FA / AUTO_BLOCK) cut calibration error from 0.533 to 0.001 and lifted net savings from $883K to $2.18M at 0.18% false blocks.',
-      '12-week closed-loop drift replay with realistic 1-week label delay proved +$95K net ROI from PSI-triggered retraining; serves TreeSHAP top-3 reason codes at 11.7× speedup.',
+      'MAPIE conformal 3-way routing (AUTO_APPROVE / STEP_UP_2FA / AUTO_BLOCK) cut calibration error from 0.533 to 0.001 and lifted net savings from $883K to $2.34M (+$95K from 4 drift-triggered retrains under 1-week label delay) at 0.18% false blocks.',
+      'Deployed a 175 KB ONNX model (5.36e-7 max parity diff, 0.083 ms p99, 22,300 RPS, 8.6× faster) with FastAPI, Redis velocity store, SQLite audit ledger, Prometheus monitoring, Fraud Ops Console, and TreeSHAP reason codes.',
     ],
     stack: [
       'LightGBM',
