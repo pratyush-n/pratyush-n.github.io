@@ -124,7 +124,7 @@ export function FooterContact() {
                   <Phone className="h-5 w-5 text-bone/80" />
                   <div>
                     <div className="text-sm font-semibold text-bone">{PROFILE.phone}</div>
-                    <div className="font-mono text-xs text-muted">{PROFILE.coordinates}</div>
+                    <div className="font-mono text-xs text-muted">{PROFILE.location}</div>
                   </div>
                 </div>
                 <span className="font-mono text-[10px] text-cyanx">

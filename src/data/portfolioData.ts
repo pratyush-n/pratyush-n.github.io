@@ -72,7 +72,6 @@ export const PROFILE = {
   headline: 'AI Engineer · LLM Systems, Agentic RAG, Production MLOps & Computer Vision',
   roleBadge: 'AI Engineer & IISc Research Intern',
   location: 'Bengaluru, India',
-  coordinates: '12.9716° N · 77.5946° E',
   email: 'pnandan23@outlook.com',
   phone: '+91 9916824726',
   githubHandle: 'pratyush-n',
