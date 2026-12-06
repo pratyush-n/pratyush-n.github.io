@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { href: '#vault', label: 'Flagship Systems' },
   { href: '#archive', label: 'Lab Archive' },
   { href: '#stack', label: 'Architecture' },
-  { href: '#resume', label: 'Resume Studio' },
+  { href: '#resume', label: 'Resume' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -96,13 +96,13 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
           </button>
 
           <a
-            href={PROFILE.resume1pUrl}
+            href={PROFILE.resumeUrl}
             target="_blank"
             rel="noreferrer"
             className="btn-gold inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs tracking-wide sm:px-3.5"
           >
             <Download className="h-3.5 w-3.5" />
-            <span>Resume PDF</span>
+            <span>Resume</span>
           </a>
 
           <button

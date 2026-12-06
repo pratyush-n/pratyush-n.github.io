@@ -109,7 +109,7 @@ export function HeroSection({ mode, onModeChange }: HeroSectionProps) {
               className="btn-outline inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium"
             >
               <FileText className="h-4 w-4 text-cyanx" />
-              <span>Interactive Resume</span>
+              <span>Resume</span>
             </a>
             <a
               href={PROFILE.githubUrl}

@@ -86,7 +86,7 @@ export function CommandPalette({
       {
         id: 'nav-resume',
         group: 'Navigate',
-        label: 'Interactive Resume Studio',
+        label: 'Resume',
         hint: '#resume',
         action: () => jump('#resume'),
       },
@@ -111,22 +111,12 @@ export function CommandPalette({
         },
       })),
       {
-        id: 'act-resume-1p',
+        id: 'act-resume',
         group: 'Quick Actions',
-        label: 'Download 1-Page Flagship Resume (PDF)',
+        label: 'Download Resume (PDF)',
         hint: 'PDF',
         action: () => {
-          window.open(PROFILE.resume1pUrl, '_blank', 'noopener,noreferrer')
-          onClose()
-        },
-      },
-      {
-        id: 'act-resume-2p',
-        group: 'Quick Actions',
-        label: 'Download 2-Page Technical CV (PDF)',
-        hint: 'PDF',
-        action: () => {
-          window.open(PROFILE.resume2pUrl, '_blank', 'noopener,noreferrer')
+          window.open(PROFILE.resumeUrl, '_blank', 'noopener,noreferrer')
           onClose()
         },
       },

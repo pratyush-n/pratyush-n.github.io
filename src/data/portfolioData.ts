@@ -53,8 +53,7 @@ export interface ExperienceItem {
   location: string
   dates: string
   badge: string
-  bullets1p: string[]
-  bullets2p: string[]
+  bullets: string[]
 }
 
 export interface SkillDomain {
@@ -78,12 +77,9 @@ export const PROFILE = {
   githubUrl: 'https://github.com/pratyush-n',
   linkedinUrl: 'https://www.linkedin.com/in/pratyush-nandan-aa01122a3',
   observatoryUrl: 'https://pratyush-n.github.io/education-should-be-free/',
-  resume1pUrl: './resume/Pratyush_Nandan_AI_Engineer_Resume.pdf',
-  resume2pUrl: './resume/Pratyush_Nandan_AI_Engineer_2Page.pdf',
-  summary1p:
+  resumeUrl: './resume/Pratyush_Nandan_AI_Engineer_Resume.pdf',
+  summary:
     'AI Engineer and IISc Research Intern delivering evaluated LLM, retrieval-augmented generation (RAG), MLOps, and computer vision systems end to end. Proven results include multi-agent RAG (78.7% Recall@1, 0.0% hallucinated citations on CUAD), sub-millisecond ONNX serving (0.083 ms p99, $2.34M replay savings on 1M applications), and 600-class satellite vision (98.89% accuracy).',
-  summary2p:
-    'AI Engineer and Research Intern at the Indian Institute of Science (IISc) delivering evaluated LLM, agentic RAG, MLOps, and computer vision systems end to end. Delivered a multi-agent contract-audit RAG platform (+31.5 percentage points Recall@1 on CUAD, 0.0% hallucinated citations), a zero-leakage fraud MLOps platform (0.083 ms p99 ONNX serving, $2.34M replay savings on 1M applications), a 42-test local GraphRAG framework, and 600-class temporal vision pipelines (98.89% accuracy).',
 }
 
 export const ASTROLABE_MODES: {
@@ -659,17 +655,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: 'Bengaluru',
     dates: 'May 2025 – Present',
     badge: 'CURRENT RESEARCH',
-    bullets1p: [
+    bullets: [
       'Scaled temporal crop-tracking models on high-resolution satellite imagery from 100 to 600 classes, lifting accuracy from 68% to 98.89%; redesigned label association with Hungarian cost matching, cutting labeling errors by 75%.',
       'Optimized class-balanced, augmented PyTorch and scikit-learn training pipelines, reducing training instability by 40% and doubling convergence speed.',
       'Developed spatially cross-validated models for soil moisture (80%), tree height (75% fusing PlanetScope, Sentinel, and NISAR radar), and crop disease (95%) with probability calibration and placebo checks.',
       'Delivered multi-sensor pipelines processing 1,844 cloud-screened scenes across 16 farms on a unified weekly grid, plus a 44-class hierarchical land-cover model (85.2% weighted accuracy across 220 GeoTIFF products).',
-    ],
-    bullets2p: [
-      'Scaled temporal crop-tracking models on high-resolution satellite imagery from 100 to 600 classes, lifting classification accuracy from 68% to 98.89%; redesigned label association with Hungarian cost matching, reducing labeling errors by 75%.',
-      'Optimized class-balanced, augmented PyTorch and scikit-learn training pipelines, cutting training instability by 40% and doubling convergence speed.',
-      'Developed satellite AI models for soil moisture (80%), tree height (75% fusing PlanetScope, Sentinel, and NISAR radar), and crop disease detection (95%), validated under spatially buffered splits, calibration, and placebo checks.',
-      'Delivered multi-farm phenology and land-cover pipelines: screened 1,844 cloud-free 8-band scenes across 16 farms into 47 weekly bins and trained a 44-class hierarchical land-cover classifier (85.2% weighted accuracy across 220 GeoTIFFs).',
     ],
   },
   {
@@ -678,11 +668,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: 'Bengaluru',
     dates: 'Sep 2025 – Dec 2025',
     badge: 'JOINT IISC COLLABORATION',
-    bullets1p: [
+    bullets: [
       'Created the joint KSRSAC and IISc land-cover segmentation pipeline pairing object-aware SLIC K-Means clustering with deep semantic segmentation, achieving 99% classification accuracy and sharper urban and agricultural boundaries.',
-    ],
-    bullets2p: [
-      'Created an end-to-end land-cover segmentation pipeline for the joint KSRSAC and IISc collaboration pairing object-aware SLIC K-Means clustering with deep semantic segmentation, achieving 99% classification accuracy and sharper urban and agricultural boundaries.',
     ],
   },
 ]
