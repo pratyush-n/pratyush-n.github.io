@@ -1,6 +1,7 @@
 // SpecGuard's YOLO11n detector (INT8 ONNX), run with ONNX Runtime in the browser.
 import * as ort from 'onnxruntime-web/wasm'
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
+import { retry } from '../steady'
 
 export type Found = [name: string, score: number, box: [number, number, number, number]]
 export type ToDetector = { load: string } | { pixels: Uint8ClampedArray; id: number }
@@ -13,7 +14,7 @@ let session: Promise<ort.InferenceSession> | undefined
 
 async function load(modelUrl: string) {
   let bytes = 0
-  const get = async (url: string) => {
+  const once = async (url: string) => {
     const response = await fetch(url)
     if (!response.ok || !response.body) throw new Error(`${response.status} ${url}`)
     const parts: Uint8Array[] = []
@@ -27,6 +28,7 @@ async function load(modelUrl: string) {
     }
     return new Uint8Array(await new Blob(parts as BlobPart[]).arrayBuffer())
   }
+  const get = (url: string) => retry(() => once(url))
   const [wasm, model] = await Promise.all([get(wasmUrl), get(modelUrl)])
   ort.env.wasm.numThreads = 1
   ort.env.wasm.wasmBinary = wasm

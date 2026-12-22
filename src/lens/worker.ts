@@ -2,6 +2,7 @@
 // Everything happens in this worker: pictures from the camera never leave the browser.
 import * as ort from 'onnxruntime-web/wasm'
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
+import { retry } from '../steady'
 
 export type Found = [name: string, score: number, box: [x: number, y: number, w: number, h: number]] // in photo widths
 export type Sheet = { w: number; h: number; data: Uint8Array<ArrayBuffer> }
@@ -17,7 +18,7 @@ const range: [number, number][] = []
 
 async function load(modelUrl: string) {
   let bytes = 0
-  const get = async (url: string) => {
+  const once = async (url: string) => {
     const response = await fetch(url)
     if (!response.ok || !response.body) throw new Error(`${response.status} ${url}`)
     const parts: Uint8Array[] = []
@@ -31,6 +32,7 @@ async function load(modelUrl: string) {
     }
     return new Uint8Array(await new Blob(parts as BlobPart[]).arrayBuffer())
   }
+  const get = (url: string) => retry(() => once(url))
   const [wasm, model] = await Promise.all([get(wasmUrl), get(modelUrl)])
   ort.env.wasm.numThreads = 1
   ort.env.wasm.wasmBinary = wasm

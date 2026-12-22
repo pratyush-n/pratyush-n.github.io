@@ -1,6 +1,7 @@
 import { Anatomy, type Place } from './anatomy'
 import { BIRD_X, GAP, Game, GROUND, H, PIPE_W, W, type FlyMeta } from './sim'
 import type { FromBrain, ToBrain } from './worker'
+import { steady } from '../steady'
 
 // Courses the controller flies well, found by searching random ones. After the
 // listed gaps run out, the rest of a course is random.
@@ -48,8 +49,8 @@ export async function startFly() {
 
   const base = import.meta.env.BASE_URL
   const [meta, buf] = await Promise.all([
-    fetch(`${base}fly/fly.json`).then((r) => r.json() as Promise<FlyMeta>),
-    fetch(`${base}fly/fly.bin`).then((r) => r.arrayBuffer()),
+    steady(`${base}fly/fly.json`).then((r) => r.json() as Promise<FlyMeta>),
+    steady(`${base}fly/fly.bin`).then((r) => r.arrayBuffer()),
   ])
   let anatomy: Anatomy | undefined
   const build = () => {

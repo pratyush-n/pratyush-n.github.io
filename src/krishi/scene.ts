@@ -7,16 +7,12 @@ import {
 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { advise, clampMoisture, common, perPixel, type Bands, type Lang, type Site } from './model'
+import { picture as load, steady } from '../steady'
 
 const BASE = import.meta.env.BASE_URL
 const N = 320 // band pixels per side, 20 m each
 const GRID = 240 // relief mesh
-const picture = async (name: string) => {
-  const img = new Image()
-  img.src = `${BASE}krishi/${name}`
-  await img.decode()
-  return img
-}
+const picture = (name: string) => load(`${BASE}krishi/${name}`)
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v))
 const smooth = (a: number, b: number, v: number) => {
   const t = clamp((v - a) / (b - a))
@@ -147,7 +143,7 @@ export async function startKrishi() {
   const rain = $<HTMLInputElement>('#rain')
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  const [sites, earth] = await Promise.all([fetch(`${BASE}krishi/sites.json`).then((r) => r.json() as Promise<Site[]>), picture('earth.webp')])
+  const [sites, earth] = await Promise.all([steady(`${BASE}krishi/sites.json`).then((r) => r.json() as Promise<Site[]>), picture('earth.webp')])
 
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.autoClear = false

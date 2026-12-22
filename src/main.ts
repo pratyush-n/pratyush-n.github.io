@@ -2,10 +2,11 @@ import { contract, quotes, routing } from './content'
 import { check, THRESHOLD } from './guard'
 import { startBoard } from './board/demo'
 import { startFly } from './fly/section'
+import { retry } from './steady'
 
 const $ = <T extends Element>(q: string) => document.querySelector<T>(q)!
 
-import('./lens/scene').then((m) => m.startLens()).catch((e) => {
+retry(() => import('./lens/scene')).then((m) => m.startLens()).catch((e) => {
   console.error('The 3D view could not start.', e)
   $('.hero').classList.add('flat') // a still of the same scene
 })
@@ -26,8 +27,8 @@ const near = (target: string, start: () => Promise<void>) => {
   )
   watch.observe($(target))
 }
-near('.stitch', () => import('./stitch').then((m) => m.startStitch()))
-near('.krishi', () => import('./krishi/scene').then((m) => m.startKrishi()))
+near('.stitch', () => retry(() => import('./stitch')).then((m) => m.startStitch()))
+near('.krishi', () => retry(() => import('./krishi/scene')).then((m) => m.startKrishi()))
 near('.fly', startFly)
 
 // ClauseSentinel: check a quote against the contract

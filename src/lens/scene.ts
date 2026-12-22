@@ -7,6 +7,7 @@ import {
   SRGBColorSpace, Texture, Vector3, WebGLRenderer, ZeroFactor,
 } from 'three'
 import type { Found, FromEye, Sheet, ToEye } from './worker'
+import { picture, steady } from '../steady'
 
 type Data = { cols: number; cell: [number, number]; sheets: [string, number, number][]; found: Found[]; flips: number[]; names: string[] }
 
@@ -18,12 +19,6 @@ const FLOOR = -0.6
 const FONT = '"Geologica Variable", "Segoe UI", sans-serif'
 const BASE = import.meta.env.BASE_URL
 
-const picture = async (src: string) => {
-  const img = new Image()
-  img.src = src
-  await img.decode()
-  return img
-}
 
 const vertex = /* glsl */ `
   uniform float fall; // 1 draws this sheet's shadow on the floor instead
@@ -132,7 +127,7 @@ export async function startLens() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 
   const [data, street, atlas] = await Promise.all([
-    fetch(`${BASE}lens/lens.json`).then((r) => r.json() as Promise<Data>),
+    steady(`${BASE}lens/lens.json`).then((r) => r.json() as Promise<Data>),
     picture(`${BASE}lens/street.webp`), picture(`${BASE}lens/layers.webp`), document.fonts.load(`620 34px ${FONT}`),
   ])
 

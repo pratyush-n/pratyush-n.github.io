@@ -105,7 +105,7 @@ export function startBoard() {
     found = []
     paint()
     wake()
-    if (ready) tell('Looking', 'One moment.')
+    tell(ready ? 'Looking' : 'Loading the detector', ready ? 'One moment.' : 'About 7 MB, just this once.')
     const { data } = r.getImageData(0, 0, SIZE, SIZE)
     send({ pixels: data, id: job }, [data.buffer])
   }

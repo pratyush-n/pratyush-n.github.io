@@ -173,7 +173,7 @@ const canopy = () => `
 <section class="canopy">
   <div class="txt">
     <h2>Tree height, measured from orbit</h2>
-    <p>I combined NISAR radar with open satellite data to map canopy height and biomass around Bengaluru. NASA’s GEDI laser is the ground truth, and the model is scored only on 4 km blocks it never saw in training.</p>
+    <p>I combined NISAR radar with open satellite data to map canopy height and biomass around Bengaluru. NASA’s GEDI laser is the ground truth, and the model is scored only on 4 km blocks it never saw in training. There, its error is 25% lower than Meta and WRI’s global map refitted to the same area.</p>
     <h3>Typical error in metres. Shorter is better.</h3>
     ${bars(c.canopy.map(([n, v]) => [n, v, `${v.toFixed(2)} m`]), 5.95, 'first')}
     <p>It still reads trees over 15 m about 2.8 m too short.</p>
@@ -217,7 +217,7 @@ const contact = () => `
 <footer class="contact" id="contact">
   <h2>I’m looking for AI, computer vision and MLOps roles</h2>
   <p class="mail"><a href="mailto:${c.me.email}">${c.me.email}</a><button type="button" id="copy" data-copy="${c.me.email}">Copy</button></p>
-  <p class="else"><a href="tel:${c.me.phone.replace(/\s/g, '')}">${c.me.phone}</a><a href="${c.me.github}">GitHub</a><a href="${c.me.linkedin}">LinkedIn</a><a href="${c.me.resume}">Resume (PDF)</a></p>
+  <p class="else"><a href="tel:${c.me.phone.replace(/\s/g, '')}">${c.me.phone}</a><a href="${c.me.github}">GitHub</a><a href="${c.me.linkedin}">LinkedIn</a><a href="${c.me.resume}">Resume, 1 page</a><a href="${c.me.resumeLong}">Resume, 2 pages</a></p>
   <p class="src">Street photo: <a href="https://commons.wikimedia.org/wiki/File:Road_in_India_(5472802655).jpg">Patrick Nouhailler</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, cropped, with number plates blurred. Earth: NASA. Fly wiring and anatomy: male CNS connectome v1.0, Janelia FlyEM. Neuron positions are real; the faint ones aren’t simulated.</p>
 </footer>`
 

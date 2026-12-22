@@ -7,6 +7,7 @@ export const me = {
   github: 'https://github.com/pratyush-n',
   linkedin: 'https://www.linkedin.com/in/pratyush-nandan-aa01122a3',
   resume: './resume/Pratyush_Nandan_AI_Engineer_Resume.pdf',
+  resumeLong: './resume/Pratyush_Nandan_AI_Engineer_2Page.pdf',
 }
 
 const gh = (repo: string) => `https://github.com/pratyush-n/${repo}`
@@ -75,7 +76,7 @@ export const more: { name: string; what: string; result: string; url?: string; l
   { name: 'LOOM', what: 'A chip design for the Jane Street and Tiny Tapeout contest. Its four lanes can be programmed to speak UART, SPI, I2C, CAN or low-speed USB.', result: '27 of 27 model tests pass. Not yet manufactured', url: gh('loom-v2-asic') },
   { name: 'Rust trading platform', what: 'Research and paper trading for Indian stocks in 26,000 lines of Rust. Backtests can’t see the future, and they pay real taxes and brokerage.', result: '168 paper portfolios updated from 450 stock quotes in under 1 ms' },
   { name: 'RAGForge', what: 'Local retrieval toolkit with ten chunking strategies, graph retrieval and a self-correcting loop. No API keys.', result: '0.94 MRR on a 231-chunk test set, 42 tests', url: gh('Ragandchunk') },
-  { name: 'Long context on a laptop', what: 'Quantized LLMs with 128K tokens of context on 10 GB of RAM and integrated graphics.', result: '6.45 tokens/s at 128K, never out of memory' },
+  { name: 'Long context on a laptop', what: 'Quantized LLMs with 128K tokens of context on 10 GB of RAM and integrated graphics.', result: '6.45 tokens/s at 128K. Runs a 27B model without running out of memory' },
   { name: 'Annadhatha', what: 'A robot that sorts food waste into bioproducts, using YOLO, a vision-language model and an ESP32.', result: '95% less sorting time. First prize, Anveshana 2025' },
   { name: 'Drone route planner', what: 'Plans survey flights with a dueling DQN and compares them with A* and a genetic algorithm. A partner to the stitching above.', result: 'Runs as a desktop app' },
   { name: 'Cybershield', what: 'Chrome extension that finds personal data in text and images and masks it before it leaks.', result: '30% better precision than rules alone. Top 10 of 170 teams, SmashHack 2024' },
@@ -94,6 +95,7 @@ export const jobs = [
       'Took a crop-tracking model on satellite imagery from 100 classes to 600, and from 68% accuracy to 98.89%.',
       'Rebuilt how labels are matched to fields with Hungarian cost matching, which cut labelling errors by 75%.',
       'Built models for soil moisture, tree height and crop disease from several satellites, checked with spatially buffered splits and placebo tests.',
+      'Reworked training with class balancing and augmentation, which cut instability by 40% and doubled convergence speed.',
       'Screened 1,844 cloud-free scenes over 16 farms, and trained a land-cover model that gives the finest of its 44 classes it is confident in: 85.2% weighted accuracy on surveyed tiles.',
     ],
   },
@@ -118,9 +120,10 @@ export const awards: [string, string][] = [
 ]
 
 export const tools: [string, string][] = [
-  ['Vision', 'PyTorch, OpenCV, YOLO, RT-DETR, SAM, TensorRT, OpenVINO, ONNX Runtime, GStreamer, DeepStream, DVC'],
+  ['Vision', 'PyTorch, OpenCV, YOLO, RT-DETR, SAM, TensorRT, OpenVINO, ONNX Runtime, GStreamer, quantization, pruning, distillation, DVC'],
   ['Language models', 'pgvector, BM25, cross-encoders, ColBERT, GraphRAG, Pydantic AI, llama.cpp, GGUF quantization'],
+  ['Machine learning', 'scikit-learn, LightGBM, XGBoost, CatBoost, TensorFlow, TreeSHAP'],
   ['Serving and MLOps', 'FastAPI, Docker, MLflow, Optuna, MAPIE, Prometheus, GitHub Actions, AWS'],
   ['Data and maps', 'PostgreSQL, Redis, DuckDB, Polars, GDAL, Rasterio, COLMAP, PlanetScope, Sentinel, NISAR'],
-  ['Languages', 'Python, SQL, TypeScript, C++'],
+  ['Languages', 'Python, SQL, C++, Rust, TypeScript, Verilog'],
 ]

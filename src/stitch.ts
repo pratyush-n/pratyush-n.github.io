@@ -4,6 +4,7 @@ import {
   BufferAttribute, BufferGeometry, Color, DoubleSide, Group, LinearFilter, LinearMipmapLinearFilter, Line, LineBasicMaterial, LineSegments, Mesh,
   NearestFilter, NoColorSpace, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, Texture, Vector3, WebGLRenderer,
 } from 'three'
+import { picture as load, steady } from './steady'
 
 type Data = { size: [number, number]; thumb: [number, number]; cols: number; photos: number[][] }
 
@@ -12,12 +13,7 @@ const TRAIL = 14 // photos still in the air or untrimmed behind the drone
 const SLICE = 0.15 // where along its sight line a photo starts, and how big the little cameras are drawn
 const RISE = 1.146 // flying height over photo width: a 5.5 mm lens on a 4.8 mm sensor
 
-const picture = async (name: string) => {
-  const img = new Image()
-  img.src = `${BASE}stitch/${name}`
-  await img.decode()
-  return img
-}
+const picture = (name: string) => load(`${BASE}stitch/${name}`)
 const texture = (img: HTMLImageElement, crisp = false) => {
   const t = new Texture(img)
   t.colorSpace = NoColorSpace // drawn exactly as stored
@@ -41,7 +37,7 @@ export async function startStitch() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 
   const [data, map, infrared, pieces, photos] = await Promise.all([
-    fetch(`${BASE}stitch/stitch.json`).then((r) => r.json() as Promise<Data>),
+    steady(`${BASE}stitch/stitch.json`).then((r) => r.json() as Promise<Data>),
     picture('map.webp'), picture('infrared.webp'), picture('pieces.png'), picture('photos.webp'),
   ])
   const total = data.photos.length
