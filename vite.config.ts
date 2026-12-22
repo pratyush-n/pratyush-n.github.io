@@ -1,20 +1,17 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { render } from './src/page'
 
+// The whole page is rendered to static HTML here, at build time, from src/content.ts.
+// The browser only downloads JavaScript for the interactive pieces.
 export default defineConfig({
-  plugins: [react()],
   base: './',
-  build: {
-    target: 'es2020',
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'three-core': ['three'],
-          'r3f': ['@react-three/fiber', '@react-three/drei'],
-          'postfx': ['@react-three/postprocessing', 'postprocessing'],
-          'motion': ['framer-motion'],
-        },
-      },
+  plugins: [
+    {
+      name: 'prerender',
+      transformIndexHtml: { order: 'pre', handler: (html) => html.replace('<!--page-->', render()) },
     },
-  },
+  ],
+  worker: { format: 'es' },
+  optimizeDeps: { exclude: ['onnxruntime-web'] },
+  build: { target: 'es2022' },
 })

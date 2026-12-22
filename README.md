@@ -1,25 +1,46 @@
-# Pratyush Nandan — Interactive 3D Engineering Observatory & Portfolio
+# pratyush-n.github.io
 
-**Live Site:** [https://pratyush-n.github.io/](https://pratyush-n.github.io/)
+My portfolio: https://pratyush-n.github.io/
 
-An interactive 3D WebGL portfolio and resume studio engineered with **Blender 5.3.0** (procedural PBR `.glb` sculptures), **React Three Fiber**, **custom GLSL shaders**, **Three.js Postprocessing**, **Framer Motion**, and **TypeScript**.
+Everything runs in the visitor's browser. There is no server, so it works on GitHub Pages:
 
-## Highlights
+- **The opening.** A street photo inside a neural network. Every sheet is a real activation from
+  YOLOX. With a camera or a photo, YOLOX-Nano (ONNX, 3.7 MB) does the same live in a web worker.
+- **Drone stitching.** A replay of a real run: camera positions, footprints and seams for 328 photos.
+- **Krishi-Sathi.** Real Sentinel-2 passes over the six pilot sites, with the project's moisture
+  model and message rules ported to TypeScript.
+- **SpecGuard.** The trained YOLO11n (INT8 ONNX) finds damage that visitors draw on a board.
+- **ClauseSentinel's citation check**, as a small TypeScript port.
+- **NeuroFly.** 6,914 neurons from the male CNS connectome (Janelia FlyEM, v1.0), simulated as
+  spiking neurons. The JavaScript matches the Python version to about 1e-15.
 
-- **Neural Astrolabe Hero (`public/models/neural_astrolabe.glb`)**: Custom Blender 5.3 anodized titanium & brushed champagne-gold gimbal sculpture paired with a custom GLSL Fresnel core aura, 2,000 GPU-driven connectome/orbital particles, and a live 4-mode Telemetry Lens switcher (*Astrolabe Core*, *Connectome Pulse*, *Orbital SAR Scan*, *Conformal Lattice*).
-- **Flagship 3D Artifact Vault (`public/models/vault_artifacts.glb`)**: Six bespoke Blender 5.3 domain sculptures with 360° orbit inspection, X-Ray wireframe mode, architectural pipeline breakdowns, and verifiable real evidence screenshots with full-screen lightbox.
-- **Interactive 3D Neural Skill Constellation**: 58-node WebGL neural sphere clustered across LLM/RAG, ML/DL, MLOps, GeoAI/3D Vision, and Full-Stack Systems.
-- **Updated Resume Studio**: Synced with both the 1-Page Flagship Resume and 2-Page Comprehensive Technical CV (`public/resume/`), plus `⌘K` / `Ctrl+K` Command Palette navigation.
+Camera frames and photos never leave the device. ONNX Runtime and the models download only when
+someone starts a demo that needs them.
 
-## Local Development
+## Run it
 
 ```bash
 npm install
-npm run dev
+npm run dev      # local server
+npm run build    # type-check and build to dist/
 ```
 
-To regenerate the Blender 5.3 `.glb` models and OpenGraph studio render:
+Pushing to `main` deploys to GitHub Pages.
 
-```bash
-blender --background --python scripts/build_blender_assets.py
-```
+## Where things are
+
+| Path | What it does |
+|---|---|
+| `src/content.ts` | All project data, jobs, awards and links. Most edits happen here. |
+| `src/page.ts` | Page templates and section text, rendered to static HTML at build time. |
+| `src/style.css` | The whole design. |
+| `src/lens/` | The opening: the 3D scene (`scene.ts`) and the live network (`worker.ts`). |
+| `src/stitch.ts` | The drone stitching replay. |
+| `src/krishi/` | The satellite scene (`scene.ts`) and the ported moisture model and message rules (`model.ts`). |
+| `src/board/` | The break-a-board demo: defect drawing (`defects.ts`), the detector (`detect.worker.ts`) and the controls (`demo.ts`). |
+| `src/fly/` | The spiking network and game (`sim.ts`), the drawing (`anatomy.ts`) and the section logic (`section.ts`). |
+| `src/guard.ts` | A small port of ClauseSentinel's citation check. |
+| `scripts/` | Regenerate the data in `public/lens`, `public/stitch`, `public/krishi` and `public/fly`. Each script says how to run it. |
+| `legacy/` | The previous version of the site. Not built or deployed. |
+
+There is no framework. The runtime dependencies are the font, three.js and ONNX Runtime Web.
