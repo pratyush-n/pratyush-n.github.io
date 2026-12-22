@@ -96,7 +96,7 @@ export const jobs = [
       'Rebuilt how labels are matched to fields with Hungarian cost matching, which cut labelling errors by 75%.',
       'Built models for soil moisture, tree height and crop disease from several satellites, checked with spatially buffered splits and placebo tests.',
       'Reworked training with class balancing and augmentation, which cut instability by 40% and doubled convergence speed.',
-      'Screened 1,844 cloud-free scenes over 16 farms, and trained a land-cover model that gives the finest of its 44 classes it is confident in: 85.2% weighted accuracy on surveyed tiles.',
+      'Screened 1,844 cloud-free scenes over 16 farms, and trained a land-cover model that labels each pixel as finely as it can with confidence, from 44 classes down to 4: 85.2% weighted accuracy on held-out field data.',
     ],
   },
   {
